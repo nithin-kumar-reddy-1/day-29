@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DOM Manipulation Tasks</title>
+    <style>
+        .box,
+        .item,
+        .highlight,
+        .note,
+        .task,
+        .popup,
+        .error,
+        .menu-item,
+        .faq-item,
+        .info,
+        .comment,
+        .emoji-target,
+        .card {
+            margin: 5px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="title">Original Title</h1>
+    <h2 id="heading">Heading</h2>
+    <div id="box">Box</div>
+    <div id="message"></div>
+    <p id="mainText">This is main text.</p>
+    <div id="hideMe">Hide Me</div>
+    <div id="container">Container</div>
+    <input type="text" id="username" value="">
+    <div id="card" class="card">Card</div>
+    <button id="toggleBtn">Toggle Class</button>
+    <p id="para1">Change my color</p>
+    <form onsubmit="updateStatus(event)">
+        <input type="submit" value="Submit Form">
+    </form>
+    <div id="status">Initial Status</div>
+    <div id="greeting">Welcome!</div>
+    <div id="targetBox">Target Box</div>
+    <button onclick="changeTargetStyle()">Update Target</button>
+
+    <!-- For Class Tasks -->
+    <div class="box">Box 1</div>
+    <div class="box">Box 2</div>
+    <div class="item">Item 1</div>
+    <div class="item">Item 2</div>
+    <p class="highlight">Highlight 1</p>
+    <p class="highlight">Highlight 2</p>
+    <div class="menu-item">Menu 1</div>
+    <div class="menu-item">Menu 2</div>
+    <p class="note">Note 1</p>
+    <p class="note">Note 2</p>
+    <div class="task">Task 1</div>
+    <div class="task">Task 2</div>
+    <div class="popup">Popup 1</div>
+    <div class="popup">Popup 2</div>
+    <div class="error">Wrong!</div>
+    <div class="error">Mistake!</div>
+    <button id="highlightBoxes">Highlight Boxes</button>
+    <div class="faq-item">FAQ 1</div>
+    <div class="faq-item">FAQ 2</div>
+    <div class="info">Info 1</div>
+    <div class="info">Info 2</div>
+    <div class="comment">Comment A</div>
+    <div class="comment">Comment B</div>
+    <div class="emoji-target">Smile</div>
+    <div class="emoji-target">Laugh</div>
+    <div class="card">First Card</div>
+    <button onclick="highlightAll()">Highlight All Highlights</button>
+
+    <script>
+        // Tasks 1–15 — Using getElementById
+        console.log(document.getElementById("title")); // Task 1
+        document.getElementById("heading").textContent = "Hello DOM!"; // Task 2
+        document.getElementById("box").style.backgroundColor = "blue"; // Task 3
+        document.getElementById("message").innerHTML = "<strong>Bold</strong> text"; // Task 4
+        document.getElementById("mainText").style.fontSize = "24px"; // Task 5
+        document.getElementById("hideMe").style.display = "none"; // Task 6
+        document.getElementById("container").style.border = "2px solid black"; // Task 7
+        document.getElementById("username").value = "Guest"; // Task 8
+        document.getElementById("card").classList.add("new-class"); // Task 9
+        document.getElementById("card").classList.remove("new-class"); // Task 10
+        document.getElementById("toggleBtn").addEventListener("click", () => {
+            document.getElementById("toggleBtn").classList.toggle("toggled"); // Task 11
+        });
+        document.querySelector("button").addEventListener("click", () => {
+            document.getElementById("para1").style.color = "red"; // Task 12
+        });
+
+        function updateStatus(event) {
+            event.preventDefault();
+            document.getElementById("status").innerText = "Form Submitted!"; // Task 13
+        }
+        alert(document.getElementById("greeting").textContent); // Task 14
+        function changeTargetStyle() {
+            document.getElementById("targetBox").style.border = "2px dashed green"; // Task 15
+        }
+
+        // Tasks 16–30 — Using getElementsByClassName
+        console.log(document.getElementsByClassName("box")); // Task 16
+
+        let items = document.getElementsByClassName("item"); // Task 17
+        for (let item of items) {
+            item.style.backgroundColor = "lightgray";
+        }
+
+        let highlights = document.getElementsByClassName("highlight"); // Task 18
+        for (let h of highlights) {
+            h.style.color = "orange";
+        }
+
+        let menuItems = document.getElementsByClassName("menu-item"); // Task 19
+        for (let m of menuItems) {
+            m.classList.add("active");
+        }
+
+        let notes = document.getElementsByClassName("note"); // Task 20
+        for (let n of notes) {
+            n.style.fontStyle = "italic";
+        }
+
+        let tasks = document.getElementsByClassName("task"); // Task 21
+        for (let t of tasks) {
+            t.textContent += " - updated";
+        }
+
+        let popups = document.getElementsByClassName("popup"); // Task 22
+        for (let p of popups) {
+            p.style.display = "none";
+        }
+
+        let errors = document.getElementsByClassName("error"); // Task 23
+        for (let e of errors) {
+            e.textContent = "Correct it";
+        }
+
+        document.getElementById("highlightBoxes").addEventListener("click", () => { // Task 24
+            let boxes = document.getElementsByClassName("box");
+            for (let b of boxes) {
+                b.style.backgroundColor = "lightblue";
+            }
+        });
+
+        function toggleFaq() { // Task 25
+            let faqs = document.getElementsByClassName("faq-item");
+            for (let f of faqs) {
+                f.classList.toggle("show");
+            }
+        }
+
+        let infos = document.getElementsByClassName("info"); // Task 26
+        for (let i of infos) {
+            i.textContent = "Updated Info";
+        }
+
+        let comments = document.getElementsByClassName("comment"); // Task 27
+        console.log("Total comments:", comments.length);
+
+        let emojis = document.getElementsByClassName("emoji-target"); // Task 28
+        for (let e of emojis) {
+            e.textContent += " 😊";
+        }
+
+        document.getElementsByClassName("card")[0].style.backgroundColor = "#ffd"; // Task 29
+
+        function highlightAll() { // Task 30
+            let highlights = document.getElementsByClassName("highlight");
+            for (let h of highlights) {
+                h.style.backgroundColor = "yellow";
+            }
+        }
+    </script>
+</body>
+
+</html>
